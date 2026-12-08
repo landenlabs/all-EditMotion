@@ -1,0 +1,136 @@
+<!--
+  Windy:  three wind streaks, each ending in a curl, gust across the icon.
+  Each streak draws in from the left (trimPathEnd 0 -> 1), then its tail chases the head
+  off (trimPathStart 0 -> 1), then it rests hidden before the next gust.
+  Keyframes keep both trims in a single repeating animator per streak, so they stay in
+  sync forever. Different durations and start offsets stagger the three streaks.
+  Call (drawable as Animatable).start() after assigning it to an ImageView.
+  -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="64dp"
+            android:height="64dp"
+            android:viewportWidth="64"
+            android:viewportHeight="64">
+
+            <!-- Faint, always-visible guide streaks so the icon never looks empty. -->
+            <path
+                android:name="wind_guides"
+                android:pathData="M4,22H40a6,6 0,1 0,-6 -6M4,32H48a5,5 0,1 1,-5 5M12,44H38a4.5,4.5 0,1 1,-4.5 4.5"
+                android:strokeAlpha="0.18"
+                android:strokeColor="#fff"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.5" />
+
+            <!-- Top streak, curls up. -->
+            <path
+                android:name="wind1"
+                android:pathData="M4,22H40a6,6 0,1 0,-6 -6"
+                android:strokeColor="#fff"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.5"
+                android:trimPathEnd="0" />
+
+            <!-- Middle streak, longest, curls down. -->
+            <path
+                android:name="wind2"
+                android:pathData="M4,32H48a5,5 0,1 1,-5 5"
+                android:strokeColor="#8fd3ff"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.5"
+                android:trimPathEnd="0" />
+
+            <!-- Bottom streak, short, curls down. -->
+            <path
+                android:name="wind3"
+                android:pathData="M12,44H38a4.5,4.5 0,1 1,-4.5 4.5"
+                android:strokeColor="#fff"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.5"
+                android:trimPathEnd="0" />
+        </vector>
+    </aapt:attr>
+
+    <target android:name="wind1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2400"
+                android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="trimPathEnd">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe
+                        android:fraction="0.4"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:value="1" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="trimPathStart">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.3" android:value="0" />
+                    <keyframe
+                        android:fraction="0.75"
+                        android:interpolator="@android:interpolator/accelerate_decelerate"
+                        android:value="1" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="wind2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2000"
+                android:repeatCount="infinite"
+                android:startOffset="500">
+                <propertyValuesHolder android:propertyName="trimPathEnd">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe
+                        android:fraction="0.4"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:value="1" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="trimPathStart">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.3" android:value="0" />
+                    <keyframe
+                        android:fraction="0.75"
+                        android:interpolator="@android:interpolator/accelerate_decelerate"
+                        android:value="1" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="wind3">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2800"
+                android:repeatCount="infinite"
+                android:startOffset="1000">
+                <propertyValuesHolder android:propertyName="trimPathEnd">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe
+                        android:fraction="0.4"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:value="1" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="trimPathStart">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.3" android:value="0" />
+                    <keyframe
+                        android:fraction="0.75"
+                        android:interpolator="@android:interpolator/accelerate_decelerate"
+                        android:value="1" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+</animated-vector>

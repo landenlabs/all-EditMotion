@@ -1,0 +1,57 @@
+// all-EditMotion, module app
+//
+// The animated icons live in ../wx-icons (outside the normal res tree).
+// syncWxIcons copies them into a generated res/drawable folder on every build,
+// so editing a file in wx-icons and re-running the app picks up the change.
+
+plugins {
+    id 'com.android.application'
+}
+
+abstract class SyncWxIcons extends DefaultTask {
+    @InputDirectory
+    abstract DirectoryProperty getIconDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFs()
+
+    @TaskAction
+    void sync() {
+        fs.sync {
+            from(iconDir)
+            include('*.xml')
+            into(outputDir.dir('drawable'))
+        }
+    }
+}
+
+def syncWxIcons = tasks.register('syncWxIcons', SyncWxIcons) {
+    iconDir.set(rootProject.layout.projectDirectory.dir('wx-icons'))
+}
+
+android {
+    namespace = 'landenlabs.editmotion'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'landenlabs.editmotion'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(syncWxIcons, { it.outputDir })
+    }
+}

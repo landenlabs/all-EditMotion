@@ -1,13 +1,42 @@
-# Gradle files
+# =====================================================================
+# Repo layout:
+#   and-demo/   Android app (Gradle)
+#   py-editor/  Python + Qt desktop editor
+# Patterns without a leading "/" match at any depth, so they apply to
+# both sub-projects.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# OS / editor cruft (shared)
+# ---------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*~
+*.log
+
+# IntelliJ / Android Studio / PyCharm (all use .idea)
+.idea/
+*.iml
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# VS Code
+.vscode/
+
+# ---------------------------------------------------------------------
+# Android app (and-demo/)
+# ---------------------------------------------------------------------
+# Gradle
 .gradle/
-build/
 .kotlin/
+build/
+!gradle/wrapper/gradle-wrapper.jar
 
 # Local configuration file (sdk path, etc)
 local.properties
-
-# Log/OS Files
-*.log
 
 # Android Studio generated files and folders
 captures/
@@ -16,13 +45,6 @@ captures/
 *.aab
 *.apk
 output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
 
 # Keystore files
 *.jks
@@ -33,3 +55,49 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# ---------------------------------------------------------------------
+# Python + Qt app (py-editor/)
+# ---------------------------------------------------------------------
+# Byte-compiled / cached
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python-version
+
+# Packaging
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# PyInstaller
+*.spec
+
+# Test / coverage / type-check / lint caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# Qt generated / user files
+*.pro.user
+*.pro.user.*
+*.qmlc
+*.jsc
+ui_*.py
+rc_*.py
+
+# Environment secrets
+.env

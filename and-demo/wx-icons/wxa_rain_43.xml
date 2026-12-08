@@ -1,0 +1,216 @@
+<!--
+  ~ Copyright © 2024 The Weather Company. All rights reserved.
+  -->
+
+<!--
+  Windy snow / blizzard (TWC icon 43): eight flakes fall from behind the cloud and exit the bottom.
+  Each flake's translateY range starts it hidden under the cloud (bottom edge y≈35)
+  and ends it just below the 64-unit viewport. Distinct durations keep them out of step.
+  Call (drawable as Animatable).start() after assigning it to an ImageView.
+  -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="64dp"
+            android:height="64dp"
+            android:viewportWidth="64"
+            android:viewportHeight="64">
+
+            <group android:name="flake1_group">
+                <path
+                    android:pathData="M14.91,41.83L4.32,41.83M9.62,36.53L9.62,47.12M13.36,45.57L5.87,38.08M5.87,45.57L13.36,38.08"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M8.67,37.3a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM8.67,46.16a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM8.67,41.86a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM4.12,41.83a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM13.23,41.83a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0z" />
+            </group>
+
+            <group android:name="flake2_group">
+                <path
+                    android:pathData="M24.74,49.37L16.08,49.37M20.41,45.04L20.41,53.7M23.47,52.43L17.34,46.31M17.34,52.43L23.47,46.31"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M19.63,45.67a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM19.63,52.91a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM19.63,49.39a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM15.91,49.37a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM23.35,49.37a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0z" />
+            </group>
+
+            <group android:name="flake3_group">
+                <path
+                    android:pathData="M26.94,35.24L15.14,35.24M21.04,29.34L21.04,41.14M25.21,39.41L16.86,31.07M16.86,39.41L25.21,31.07"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M19.98,30.2a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM19.98,40.07a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM19.98,35.28a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM14.91,35.24a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM25.06,35.24a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0z" />
+            </group>
+
+            <group android:name="flake4_group">
+                <path
+                    android:pathData="M49.94,35.24L38.14,35.24M44.04,29.34L44.04,41.14M48.21,39.41L39.86,31.07M39.86,39.41L48.21,31.07"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M42.98,30.2a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM42.98,40.07a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM42.98,35.28a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM37.91,35.24a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0zM48.06,35.24a1.06,1.06 0,1 1,2.12 0a1.06,1.06 0,1 1,-2.12 0z" />
+            </group>
+
+            <group android:name="flake5_group">
+                <path
+                    android:pathData="M47.52,49.47L38.67,49.47M43.1,45.04L43.1,53.89M46.23,52.6L39.97,46.34M39.97,52.6L46.23,46.34"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M42.3,45.69a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0zM42.3,53.09a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0zM42.3,49.49a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0zM38.5,49.47a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0zM46.11,49.47a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0z" />
+            </group>
+
+            <group android:name="flake6_group">
+                <path
+                    android:pathData="M36.75,42.83L26.15,42.83M31.45,37.53L31.45,48.12M35.2,46.57L27.71,39.08M27.71,46.57L35.2,39.08"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M30.5,38.3a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM30.5,47.16a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM30.5,42.86a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM25.95,42.83a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM35.06,42.83a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0z" />
+            </group>
+
+            <group android:name="flake7_group">
+                <path
+                    android:pathData="M35.78,56.34L27.12,56.34M31.45,52.01L31.45,60.67M34.52,59.4L28.39,53.28M28.39,59.4L34.52,53.28"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M30.67,52.64a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM30.67,59.88a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM30.67,56.36a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM26.96,56.34a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0zM34.4,56.34a0.78,0.78 0,1 1,1.56 0a0.78,0.78 0,1 1,-1.56 0z" />
+            </group>
+
+            <group android:name="flake8_group">
+                <path
+                    android:pathData="M60.1,41.83L49.5,41.83M54.8,36.53L54.8,47.12M58.54,45.57L51.05,38.08M51.05,45.57L58.54,38.08"
+                    android:strokeWidth="0.7"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillColor="#fff"
+                    android:pathData="M53.85,37.3a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM53.85,46.16a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM53.85,41.86a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM49.3,41.83a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0zM58.41,41.83a0.95,0.95 0,1 1,1.9 0a0.95,0.95 0,1 1,-1.9 0z" />
+            </group>
+
+            <!-- Cloud + wind swirls drawn last so they hide flakes as they enter from above. -->
+            <group android:name="cloud_group">
+                <path
+                    android:fillColor="#0076c0"
+                    android:pathData="M48.41,13.31a10.65,10.65 0,0 0,-3.67 0.65,14.76 14.76,0 0,0 -27.95,3.38 9,9 0,0 0,-3.29 -0.63,9.36 9.36,0 0,0 0,18.72H48.41a11.06,11.06 0,0 0,0 -22.12Z"
+                    android:strokeWidth="1"
+                    android:strokeColor="#fff" />
+                <path
+                    android:fillAlpha="0.8"
+                    android:fillColor="#fff"
+                    android:pathData="M12.84,9.51c-23.51,7 -9.71,42.74 18.13,18.55 19.21,-12.86 31.9,0.75 31.9,0.75S58.43,4.11 24.32,21.2C5.73,30.31 4.9,16.21 12.84,9.51Z" />
+                <path
+                    android:fillAlpha="0.5"
+                    android:fillColor="#fff"
+                    android:pathData="M25.15,24.35s2,21.62 16.2,11c14.1,-11 18.11,-1.6 18.11,-1.6s-2,-14.54 -19.09,-4.59C30.2,34.29 25.15,24.35 25.15,24.35Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="flake1_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1500"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-14"
+                android:valueTo="29"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake2_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2000"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-21"
+                android:valueTo="20"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake3_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1000"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-8"
+                android:valueTo="36"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake4_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1700"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-8"
+                android:valueTo="36"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake5_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2300"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-21"
+                android:valueTo="20"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake6_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1300"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-15"
+                android:valueTo="28"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake7_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1900"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-28"
+                android:valueTo="13"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="flake8_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1100"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateY"
+                android:repeatCount="infinite"
+                android:valueFrom="-14"
+                android:valueTo="29"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+</animated-vector>
