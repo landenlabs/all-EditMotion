@@ -1,0 +1,151 @@
+<!--
+  Cloudy: three clouds at different depths drift sideways and breathe.
+  All three reuse the standard cloud outline, shrunk with a group scale about the
+  outline's centre (32, 18); translateX/Y then places that centre.
+    far  cloud: small, faint, top-left, slow drift right
+    back cloud: medium, light blue, top-right, drifts left/right and grows
+    front cloud: large, standard blue, bottom-left, drifts the other way and grows
+  Durations differ so the clouds never move in lock-step.
+  Call (drawable as Animatable).start() after assigning it to an ImageView.
+  -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="64dp"
+            android:height="64dp"
+            android:viewportWidth="64"
+            android:viewportHeight="64">
+            <!-- Far cloud: centre at (14, 14), about 21 x 12 units. -->
+            <group
+                android:name="far_cloud_group"
+                android:pivotX="32"
+                android:pivotY="18"
+                android:scaleX="0.35"
+                android:scaleY="0.35"
+                android:translateX="-18"
+                android:translateY="-4">
+                <path
+                    android:fillAlpha="0.6"
+                    android:fillColor="#9fc9e6"
+                    android:pathData="M50.51,10.25a11.86,11.86 0,0 0,-4.1 0.72,16.46 16.46,0 0,0 -31.18,3.77 10.15,10.15 0,0 0,-3.67 -0.69,10.45 10.45,0 0,0 0,20.9H50.51a12.35,12.35 0,0 0,0 -24.7Z"
+                    android:strokeAlpha="0.7"
+                    android:strokeWidth="2"
+                    android:strokeColor="#fff" />
+            </group>
+            <!-- Back cloud: centre at (42, 18), about 34 x 19 units. -->
+            <group
+                android:name="back_cloud_group"
+                android:pivotX="32"
+                android:pivotY="18"
+                android:scaleX="0.55"
+                android:scaleY="0.55"
+                android:translateX="10">
+                <path
+                    android:fillColor="#4f9fd4"
+                    android:pathData="M50.51,10.25a11.86,11.86 0,0 0,-4.1 0.72,16.46 16.46,0 0,0 -31.18,3.77 10.15,10.15 0,0 0,-3.67 -0.69,10.45 10.45,0 0,0 0,20.9H50.51a12.35,12.35 0,0 0,0 -24.7Z"
+                    android:strokeWidth="1.6"
+                    android:strokeColor="#fff" />
+            </group>
+            <!-- Front cloud: centre at (26, 40), about 46 x 25 units. Drawn last, on top. -->
+            <group
+                android:name="front_cloud_group"
+                android:pivotX="32"
+                android:pivotY="18"
+                android:scaleX="0.75"
+                android:scaleY="0.75"
+                android:translateX="-6"
+                android:translateY="22">
+                <path
+                    android:fillColor="#0076c0"
+                    android:pathData="M50.51,10.25a11.86,11.86 0,0 0,-4.1 0.72,16.46 16.46,0 0,0 -31.18,3.77 10.15,10.15 0,0 0,-3.67 -0.69,10.45 10.45,0 0,0 0,20.9H50.51a12.35,12.35 0,0 0,0 -24.7Z"
+                    android:strokeWidth="1.33"
+                    android:strokeColor="#fff" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="far_cloud_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:duration="5000"
+                android:valueFrom="-20"
+                android:valueTo="12"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/accelerate_decelerate"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="back_cloud_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="3750"
+                    android:valueFrom="12"
+                    android:valueTo="-6"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:duration="2500"
+                    android:startOffset="10"
+                    android:valueFrom="0.5"
+                    android:valueTo="0.58"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:duration="2500"
+                    android:valueFrom="0.5"
+                    android:valueTo="0.58"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="front_cloud_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="5000"
+                    android:valueFrom="-8"
+                    android:valueTo="8"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:duration="3000"
+                    android:valueFrom="0.72"
+                    android:valueTo="0.8"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:duration="3000"
+                    android:valueFrom="0.72"
+                    android:valueTo="0.8"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse" />
+            </set>
+        </aapt:attr>
+    </target>
+
+</animated-vector>
